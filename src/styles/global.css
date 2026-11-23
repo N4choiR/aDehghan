@@ -186,6 +186,33 @@ a {
   color: var(--primary-light);
 }
 
+
+.brand-name-fa {
+  display: none;
+  align-items: center;
+  gap: 7px;
+  direction: rtl;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.brand-first-name {
+  color: #ffffff;
+}
+
+.brand-last-name {
+  color: var(--primary-light);
+}
+
+:root[lang="fa"] .brand-name-en {
+  display: none;
+}
+
+:root[lang="fa"] .brand-name-fa {
+  display: inline-flex;
+}
 .brand-name {
   color: var(--text-muted);
   font-size: 11px;
@@ -1154,3 +1181,10 @@ body {
   color: #7044c5;
   background: rgba(139,92,246,.08);
 }
+
+
+
+
+
+
+

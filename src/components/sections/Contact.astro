@@ -4,17 +4,14 @@
       <div class="contact-glow contact-glow-one"></div>
       <div class="contact-glow contact-glow-two"></div>
       <div class="contact-content">
-        <span class="contact-kicker"><span></span> HAVE A PROJECT IN MIND?</span>
+        <span class="contact-kicker"><span></span><span data-i18n="contact.kicker">HAVE A PROJECT IN MIND?</span></span>
 
-        <h2>Let's build<br /><span>something great.</span></h2>
+        <h2 data-i18n-html="contact.title">Let's build<br /><span>something great.</span></h2>
 
-        <p>
-          Have an idea, a project, or just want to connect?
-          My inbox is always open. Let's make something meaningful together.
-        </p>
+        <p data-i18n="contact.description">Have an idea, a project, or just want to connect? My inbox is always open. Let's make something meaningful together.</p>
 
         <a class="contact-cta" href="mailto:hello@adehghan.ir">
-          <span>Get in touch</span>
+          <span data-i18n="contact.cta">Get in touch</span>
           <span class="contact-cta-icon">↗</span>
         </a>
       </div>
@@ -27,8 +24,8 @@
       </div>
 
       <div class="contact-bottom">
-        <span>OPEN TO INTERESTING OPPORTUNITIES</span>
-        <span class="contact-availability"><span></span> AVAILABLE TO CONNECT</span>
+        <span data-i18n="contact.opportunities">OPEN TO INTERESTING OPPORTUNITIES</span>
+        <span class="contact-availability"><span></span><span data-i18n="contact.available">AVAILABLE TO CONNECT</span></span>
       </div>
     </div>
 
@@ -36,7 +33,7 @@
       <a href="mailto:hello@adehghan.ir" class="contact-link">
         <span class="contact-link-icon">@</span>
         <span class="contact-link-label">
-          <small>EMAIL</small>
+          <small data-i18n="contact.email">EMAIL</small>
           <strong>hello@adehghan.ir</strong>
         </span>
         <span class="contact-link-arrow">↗</span>
@@ -45,7 +42,7 @@
       <a href="https://github.com/N4choiR" target="_blank" rel="noopener noreferrer" class="contact-link">
         <span class="contact-link-icon">⌘</span>
         <span class="contact-link-label">
-          <small>GITHUB</small>
+          <small data-i18n="contact.github">GITHUB</small>
           <strong>github.com/N4choiR</strong>
         </span>
         <span class="contact-link-arrow">↗</span>
@@ -54,7 +51,7 @@
       <a href="https://t.me/Nacho1R" target="_blank" rel="noopener noreferrer" class="contact-link">
         <span class="contact-link-icon">↗</span>
         <span class="contact-link-label">
-          <small>TELEGRAM</small>
+          <small data-i18n="contact.telegram">TELEGRAM</small>
           <strong>t.me/Nacho1R</strong>
         </span>
         <span class="contact-link-arrow">↗</span>
@@ -109,7 +106,7 @@
     letter-spacing: .2em;
   }
 
-  .contact-kicker > span {
+  .contact-kicker > span:first-child {
     width: 7px;
     height: 7px;
     border-radius: 50%;
@@ -269,7 +266,7 @@
     color: #a8dfc2;
   }
 
-  .contact-availability > span {
+  .contact-availability > span:first-child {
     width: 6px;
     height: 6px;
     border-radius: 50%;
@@ -490,4 +487,12 @@
       transition: none;
     }
   }
+
+  :global(:root[dir="rtl"]) .contact-decoration {
+    right: auto;
+    left: 10%;
+  }
 </style>
+
+
+

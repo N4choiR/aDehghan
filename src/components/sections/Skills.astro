@@ -1,10 +1,10 @@
 ﻿<section class="skills-section" id="skills">
   <div class="skills-container">
     <div class="skills-heading">
-      <span class="skills-kicker"><span></span> WHAT I WORK WITH</span>
+      <span class="skills-kicker"><span aria-hidden="true"></span> <span data-i18n="skills.kicker">WHAT I WORK WITH</span></span>
       <div class="skills-heading-row">
-        <h2>Tools behind<br /><span>the ideas.</span></h2>
-        <p>
+        <h2 data-i18n-html="skills.title">Tools behind<br /><span>the ideas.</span></h2>
+        <p data-i18n="skills.description">
           A growing toolkit shaped by building real projects,
           solving practical problems, and exploring new technologies.
         </p>
@@ -17,8 +17,8 @@
           <span class="skill-number">01 / FRONTEND</span>
           <span class="skill-symbol" aria-hidden="true">&lt;/&gt;</span>
         </div>
-        <h3>Frontend Development</h3>
-        <p>Building responsive interfaces and polished experiences for the web.</p>
+        <h3 data-i18n="skills.frontend">Frontend Development</h3>
+        <p data-i18n="skills.frontendDescription">Building responsive interfaces and polished experiences for the web.</p>
         <div class="skill-tags">
           <span>HTML</span>
           <span>CSS</span>
@@ -35,8 +35,8 @@
           <span class="skill-number">02 / BACKEND</span>
           <span class="skill-symbol" aria-hidden="true">{ }</span>
         </div>
-        <h3>Backend Development</h3>
-        <p>Developing application logic, APIs, and server-side functionality.</p>
+        <h3 data-i18n="skills.backend">Backend Development</h3>
+        <p data-i18n="skills.backendDescription">Developing application logic, APIs, and server-side functionality.</p>
         <div class="skill-tags">
           <span>Python</span>
           <span>Flask</span>
@@ -51,8 +51,8 @@
           <span class="skill-number">03 / DATA</span>
           <span class="skill-symbol" aria-hidden="true">◫</span>
         </div>
-        <h3>Databases & Data</h3>
-        <p>Working with structured data, database models, and data access tools.</p>
+        <h3 data-i18n="skills.data">Databases & Data</h3>
+        <p data-i18n="skills.dataDescription">Working with structured data, database models, and data access tools.</p>
         <div class="skill-tags">
           <span>PostgreSQL</span>
           <span>Prisma</span>
@@ -65,8 +65,8 @@
           <span class="skill-number">04 / WORKFLOW</span>
           <span class="skill-symbol" aria-hidden="true">⌘</span>
         </div>
-        <h3>Tools & Workflow</h3>
-        <p>Tools that support development, collaboration, and modern workflows.</p>
+        <h3 data-i18n="skills.workflow">Tools & Workflow</h3>
+        <p data-i18n="skills.workflowDescription">Tools that support development, collaboration, and modern workflows.</p>
         <div class="skill-tags">
           <span>Git</span>
           <span>GitHub</span>
@@ -78,13 +78,12 @@
     </div>
 
     <div class="skills-footer">
-      <span>BUILT THROUGH PRACTICE</span>
+      <span data-i18n="skills.footerStart">BUILT THROUGH PRACTICE</span>
       <span class="skills-footer-line"></span>
-      <span>ALWAYS LEARNING</span>
+      <span data-i18n="skills.footerEnd">ALWAYS LEARNING</span>
     </div>
   </div>
 </section>
-
 <style>
   .skills-section {
     position: relative;
@@ -115,7 +114,7 @@
     letter-spacing: .2em;
   }
 
-  .skills-kicker > span {
+  .skills-kicker > span:first-child {
     width: 7px;
     height: 7px;
     border-radius: 50%;
@@ -262,6 +261,21 @@
     background: linear-gradient(90deg, #38bdf8, transparent);
   }
 
+
+  /* Keep technical labels readable in RTL layouts */
+  .skill-number {
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+
+  .skill-tags {
+    direction: ltr;
+    justify-content: flex-end;
+  }
+
+  .skill-tags span {
+    unicode-bidi: isolate;
+  }
   /* Light theme */
   :global(:root[data-theme="light"]) .skills-section {
     border-top-color: rgba(24,24,33,.09);
@@ -364,3 +378,7 @@
     }
   }
 </style>
+
+
+
+

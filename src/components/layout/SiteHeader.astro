@@ -1,10 +1,10 @@
 ﻿---
 const links = [
-  { label: "Home", href: "#home" },
-  { label: "About", href: "#about" },
-  { label: "Skills", href: "#skills" },
-  { label: "Projects", href: "#projects" },
-  { label: "Contact", href: "#contact" },
+  { key: "nav.home", label: "Home", href: "#home" },
+  { key: "nav.about", label: "About", href: "#about" },
+  { key: "nav.skills", label: "Skills", href: "#skills" },
+  { key: "nav.projects", label: "Projects", href: "#projects" },
+  { key: "nav.contact", label: "Contact", href: "#contact" },
 ];
 ---
 
@@ -12,12 +12,16 @@ const links = [
   <div class="header-inner">
     <a class="brand" href="#home" aria-label="aDehghan home">
       <span class="brand-mark">a<span>.</span></span>
-      <span class="brand-name">DEHGHAN</span>
+      <span class="brand-name brand-name-en">DEHGHAN</span>
+<span class="brand-name-fa" dir="rtl" aria-label="ابوالفضل دهقان">
+  <span class="brand-first-name">ابوالفضل</span>
+  <span class="brand-last-name">دهقان</span>
+</span>
     </a>
 
-    <nav class="desktop-nav" aria-label="Main navigation">
+    <nav class="desktop-nav" aria-label="Main navigation" data-i18n-aria="nav.footer">
       {links.map((link) => (
-        <a class="nav-link" href={link.href}>{link.label}</a>
+        <a class="nav-link" href={link.href} data-i18n={link.key}>{link.label}</a>
       ))}
     </nav>
 
@@ -42,13 +46,15 @@ const links = [
     </div>
 
     <a class="header-cta" href="mailto:hello@adehghan.ir">
-      Let's talk <span aria-hidden="true">↗</span>
+      <span data-i18n="nav.letsTalk">Let's talk</span>
+      <span aria-hidden="true">↗</span>
     </a>
 
     <button
       class="menu-toggle"
       type="button"
       aria-label="Open navigation menu"
+      data-i18n-aria="nav.openMenu"
       aria-expanded="false"
       aria-controls="mobile-navigation"
     >
@@ -57,44 +63,83 @@ const links = [
     </button>
   </div>
 
-  <nav class="mobile-nav" id="mobile-navigation" aria-label="Mobile navigation" hidden>
+  <nav
+    class="mobile-nav"
+    id="mobile-navigation"
+    aria-label="Mobile navigation"
+    data-i18n-aria="nav.footer"
+    hidden
+  >
     {links.map((link) => (
-      <a class="mobile-nav-link" href={link.href}>{link.label}</a>
+      <a class="mobile-nav-link" href={link.href} data-i18n={link.key}>{link.label}</a>
     ))}
-    <a class="mobile-nav-contact" href="mailto:hello@adehghan.ir">Let's talk ↗</a>
+
+    <a class="mobile-nav-contact" href="mailto:hello@adehghan.ir">
+      <span data-i18n="nav.letsTalk">Let's talk</span> ↗
+    </a>
+
     <div class="mobile-preferences">
-      <button class="preference-button" type="button" data-language-toggle aria-label="Switch language to Persian">FA</button>
-      <button class="preference-button" type="button" data-theme-toggle aria-label="Switch to light theme">☼</button>
+      <button
+        class="preference-button"
+        type="button"
+        data-language-toggle
+        aria-label="Switch language to Persian"
+      >
+        FA
+      </button>
+
+      <button
+        class="preference-button"
+        type="button"
+        data-theme-toggle
+        aria-label="Switch to light theme"
+      >
+        ☼
+      </button>
     </div>
   </nav>
 </header>
 
 <script>
+  import { translations } from "../../i18n/translations";
+
   const toggle = document.querySelector<HTMLButtonElement>(".menu-toggle");
   const mobileNav = document.querySelector<HTMLElement>(".mobile-nav");
+
+  const updateMenuLabel = () => {
+    if (!toggle) return;
+
+    const language = document.documentElement.lang === "fa" ? "fa" : "en";
+    const isOpen = toggle.getAttribute("aria-expanded") === "true";
+    const key = isOpen ? "nav.closeMenu" : "nav.openMenu";
+
+    toggle.setAttribute("aria-label", translations[language][key]);
+  };
 
   if (toggle && mobileNav) {
     toggle.addEventListener("click", () => {
       const isOpen = toggle.getAttribute("aria-expanded") === "true";
 
       toggle.setAttribute("aria-expanded", String(!isOpen));
-      toggle.setAttribute(
-        "aria-label",
-        isOpen ? "Open navigation menu" : "Close navigation menu"
-      );
-
       mobileNav.hidden = isOpen;
       document.body.classList.toggle("menu-open", !isOpen);
+
+      updateMenuLabel();
     });
 
     mobileNav.querySelectorAll("a").forEach((link) => {
       link.addEventListener("click", () => {
         toggle.setAttribute("aria-expanded", "false");
-        toggle.setAttribute("aria-label", "Open navigation menu");
         mobileNav.hidden = true;
         document.body.classList.remove("menu-open");
+
+        updateMenuLabel();
       });
     });
+
+    document.addEventListener("site-language-change", updateMenuLabel);
+    updateMenuLabel();
   }
 </script>
+
 

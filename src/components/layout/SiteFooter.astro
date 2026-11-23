@@ -1,12 +1,12 @@
-﻿---
+---
 const currentYear = new Date().getFullYear();
 
 const links = [
-  { label: "Home", href: "#home" },
-  { label: "About", href: "#about" },
-  { label: "Skills", href: "#skills" },
-  { label: "Projects", href: "#projects" },
-  { label: "Contact", href: "#contact" },
+  { label: "Home", key: "nav.home", href: "#home" },
+  { label: "About", key: "nav.about", href: "#about" },
+  { label: "Skills", key: "nav.skills", href: "#skills" },
+  { label: "Projects", key: "nav.projects", href: "#projects" },
+  { label: "Contact", key: "nav.contact", href: "#contact" },
 ];
 ---
 
@@ -18,25 +18,25 @@ const links = [
         <span class="brand-name">DEHGHAN</span>
       </a>
 
-      <p class="footer-description">
+      <p class="footer-description" data-i18n="footer.description">
         Building ideas into digital experiences.
         Always curious, always creating.
       </p>
     </div>
 
     <div class="footer-navigation">
-      <span class="footer-heading">EXPLORE</span>
-      <nav aria-label="Footer navigation">
+      <span class="footer-heading" data-i18n="footer.explore">EXPLORE</span>
+      <nav aria-label="Footer navigation" data-i18n-aria="nav.footer">
         {links.map((link) => (
-          <a href={link.href}>{link.label}</a>
+          <a href={link.href} data-i18n={link.key}>{link.label}</a>
         ))}
       </nav>
     </div>
 
     <div class="footer-connect">
-      <span class="footer-heading">LET'S CONNECT</span>
+      <span class="footer-heading" data-i18n="footer.connect">LET'S CONNECT</span>
       <a href="mailto:hello@adehghan.ir">
-        Email <span aria-hidden="true">↗</span>
+        <span data-i18n="footer.email">Email</span> <span aria-hidden="true">↗</span>
       </a>
       <a href="https://github.com/N4choiR" target="_blank" rel="noopener noreferrer">
         GitHub <span aria-hidden="true">↗</span>
@@ -48,10 +48,10 @@ const links = [
   </div>
 
   <div class="footer-bottom">
-    <span>© {currentYear} aDehghan. All rights reserved.</span>
-    <span class="footer-made">Designed & built with curiosity <span aria-hidden="true">✳</span></span>
+    <span>© {currentYear} aDehghan. <span data-i18n="footer.rights">All rights reserved.</span></span>
+    <span class="footer-made"><span data-i18n="footer.made">Designed & built with curiosity</span> <span aria-hidden="true">✳</span></span>
     <a href="#home" class="back-to-top">
-      Back to top <span aria-hidden="true">↑</span>
+      <span data-i18n="footer.backToTop">Back to top</span> <span aria-hidden="true">↑</span>
     </a>
   </div>
 </footer>
@@ -141,7 +141,7 @@ const links = [
     color: var(--primary-light);
   }
 
-  .footer-connect a span {
+  .footer-connect a > span[aria-hidden="true"] {
     margin-left: 4px;
     color: var(--primary);
   }
@@ -158,7 +158,7 @@ const links = [
     font-size: 11px;
   }
 
-  .footer-made span {
+  .footer-made > span[aria-hidden="true"] {
     margin-left: 4px;
     color: var(--primary);
   }
@@ -176,7 +176,7 @@ const links = [
     color: var(--primary-light);
   }
 
-  .back-to-top span {
+  .back-to-top > span[aria-hidden="true"] {
     color: var(--primary);
     font-size: 16px;
   }
@@ -220,5 +220,21 @@ const links = [
     .back-to-top {
       transition: none;
     }
+  }
+
+  :global(:root[dir="rtl"]) .footer-brand,
+  :global(:root[dir="rtl"]) .footer-navigation,
+  :global(:root[dir="rtl"]) .footer-connect {
+    direction: rtl;
+    text-align: right;
+  }
+
+  :global(:root[dir="rtl"]) .footer-heading {
+    letter-spacing: 0;
+  }
+
+  .footer-connect a span,
+  .footer-made > span[aria-hidden="true"] {
+    margin-inline-start: 4px;
   }
 </style>
