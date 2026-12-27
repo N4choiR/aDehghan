@@ -1,111 +1,34 @@
-# aDehghan — Personal Portfolio
+# aDehghan
 
-A modern, responsive personal portfolio built with **Astro**, showcasing my projects, skills, and journey as a developer.
+A personal portfolio showcasing my software development projects, technical skills, and experience.
 
-🌐 **Live Website:** [n4choir.github.io/aDehghan](https://n4choir.github.io/aDehghan/)
+**Live Website:** [n4choir.github.io/aDehghan](https://n4choir.github.io/aDehghan/)
 
-## ✨ Features
+## Built With
 
-- Modern dark-first design
-- Responsive layout for desktop, tablet, and mobile
-- English and Persian language support
-- RTL support for Persian
-- Dark and light theme toggle
-- Animated and interactive sections
-- Dedicated sections for About, Skills, Projects, and Contact
-- SEO metadata and Open Graph support
-- Custom 404 page
-- GitHub Pages deployment with GitHub Actions
+- Astro
+- HTML, CSS, JavaScript
+- GSAP
+- Lucide
 
-## 🛠️ Tech Stack
+## Features
 
-- [Astro](https://astro.build/)
-- HTML5
-- CSS3
-- JavaScript
-- [GSAP](https://gsap.com/)
-- [Lucide](https://lucide.dev/)
+- Responsive design
+- English and Persian localization
+- RTL support
+- Dark and light themes
+- Interactive UI and animations
+- SEO and Open Graph support
 
-## 📂 Project Structure
-
-```text
-aDehghan/
-├── public/
-│   ├── favicon.svg
-│   └── og-image.png
-├── src/
-│   ├── components/
-│   │   ├── layout/
-│   │   └── sections/
-│   ├── layouts/
-│   ├── pages/
-│   └── styles/
-├── .github/
-│   └── workflows/
-│       └── deploy.yml
-├── astro.config.mjs
-├── package.json
-└── README.md
-```
-
-## 🚀 Getting Started
-
-### Prerequisites
-
-- Node.js
-- npm
-
-### Installation
-
-Clone the repository:
+## Development
 
 ```bash
 git clone https://github.com/N4choiR/aDehghan.git
-```
-
-Navigate to the project directory:
-
-```bash
 cd aDehghan
-```
-
-Install dependencies:
-
-```bash
 npm install
-```
-
-Start the development server:
-
-```bash
 npm run dev
 ```
 
-Open `http://localhost:4321` in your browser.
+## License
 
-## 📦 Available Commands
-
-| Command | Description |
-|---|---|
-| `npm install` | Install dependencies |
-| `npm run dev` | Start the development server |
-| `npm run build` | Build the production website |
-| `npm run preview` | Preview the production build |
-| `npm run astro` | Run Astro CLI commands |
-
-## 🌍 Deployment
-
-This project is deployed using **GitHub Pages** and **GitHub Actions**.
-
-Every push to the `main` branch triggers the deployment workflow.
-
-## 📬 Contact
-
-- **GitHub:** [@N4choiR](https://github.com/N4choiR)
-- **Website:** [adehghan.ir](https://adehghan.ir)
-- **Email:** hello@adehghan.ir
-- **Telegram:** [@Nacho1R](https://t.me/Nacho1R)
-
----
-
-Made with curiosity by **aDehghan**.
+See the [LICENSE](LICENSE) file for details.
