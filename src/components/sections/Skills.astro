@@ -1,4 +1,4 @@
-﻿<section class="skills-section" id="skills">
+<section class="skills-section" id="skills">
   <div class="skills-container">
     <div class="skills-heading">
       <span class="skills-kicker"><span aria-hidden="true"></span> <span data-i18n="skills.kicker">WHAT I WORK WITH</span></span>
@@ -11,10 +11,31 @@
       </div>
     </div>
 
+    <article class="ai-skill-card">
+      <div class="ai-skill-top">
+        <span class="skill-number">01 / DEVELOPMENT APPROACH</span>
+        <span class="skill-symbol" aria-hidden="true">✳</span>
+      </div>
+
+      <div class="ai-skill-content">
+        <div class="ai-skill-main">
+          <span class="ai-skill-label">AI-POWERED WORKFLOW</span>
+          <h3 data-i18n="skills.aiTitle">AI-Assisted Software Developer</h3>
+          <p data-i18n="skills.aiDescription">Using AI-assisted workflows to design, develop, and improve software products.</p>
+        </div>
+
+        <div class="ai-skill-tags">
+          <span>AI-assisted workflows</span>
+          <span>Software development</span>
+          <span>Product improvement</span>
+        </div>
+      </div>
+    </article>
+
     <div class="skills-grid">
       <article class="skill-card">
         <div class="skill-card-top">
-          <span class="skill-number">01 / FRONTEND</span>
+          <span class="skill-number">02 / FRONTEND</span>
           <span class="skill-symbol" aria-hidden="true">&lt;/&gt;</span>
         </div>
         <h3 data-i18n="skills.frontend">Frontend Development</h3>
@@ -32,8 +53,8 @@
 
       <article class="skill-card">
         <div class="skill-card-top">
-          <span class="skill-number">02 / BACKEND</span>
-          <span class="skill-symbol" aria-hidden="true">{ }</span>
+          <span class="skill-number">03 / BACKEND</span>
+          <span class="skill-symbol" aria-hidden="true">⚙</span>
         </div>
         <h3 data-i18n="skills.backend">Backend Development</h3>
         <p data-i18n="skills.backendDescription">Developing application logic, APIs, and server-side functionality.</p>
@@ -48,7 +69,21 @@
 
       <article class="skill-card">
         <div class="skill-card-top">
-          <span class="skill-number">03 / DATA</span>
+          <span class="skill-number">04 / MOBILE</span>
+          <span class="skill-symbol" aria-hidden="true">▯</span>
+        </div>
+        <h3 data-i18n="skills.mobile">Mobile Development</h3>
+        <p data-i18n="skills.mobileDescription">Building native Android applications and user interfaces.</p>
+        <div class="skill-tags">
+          <span>Kotlin</span>
+          <span>Jetpack Compose</span>
+          <span>Android</span>
+        </div>
+      </article>
+
+      <article class="skill-card">
+        <div class="skill-card-top">
+          <span class="skill-number">05 / DATA</span>
           <span class="skill-symbol" aria-hidden="true">◫</span>
         </div>
         <h3 data-i18n="skills.data">Databases & Data</h3>
@@ -62,7 +97,7 @@
 
       <article class="skill-card">
         <div class="skill-card-top">
-          <span class="skill-number">04 / WORKFLOW</span>
+          <span class="skill-number">06 / WORKFLOW</span>
           <span class="skill-symbol" aria-hidden="true">⌘</span>
         </div>
         <h3 data-i18n="skills.workflow">Tools & Workflow</h3>
@@ -335,7 +370,130 @@
     color: #686878;
   }
 
+  /* AI-assisted development card */
+  .ai-skill-card {
+    position: relative;
+    margin-bottom: 14px;
+    padding: 30px;
+    overflow: hidden;
+    border: 1px solid rgba(167,139,250,.22);
+    border-radius: 15px;
+    background:
+      radial-gradient(ellipse at 88% 15%, rgba(139,92,246,.17), transparent 42%),
+      linear-gradient(120deg, rgba(139,92,246,.09), rgba(56,189,248,.035));
+  }
+
+  .ai-skill-card::before {
+    position: absolute;
+    top: 0;
+    left: 28px;
+    width: 70px;
+    height: 2px;
+    background: linear-gradient(90deg, #a78bfa, #38bdf8);
+    content: "";
+  }
+
+  .ai-skill-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 30px;
+  }
+
+  .ai-skill-symbol {
+    color: #a78bfa;
+    font-size: 28px;
+  }
+
+  .ai-skill-content {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 30px;
+  }
+
+  .ai-skill-label {
+    color: #a78bfa;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .18em;
+  }
+
+  .ai-skill-card h3 {
+    margin: 12px 0 10px;
+    color: #f4f4f5;
+    font-size: clamp(22px, 3vw, 30px);
+    font-weight: 650;
+    letter-spacing: -.045em;
+  }
+
+  .ai-skill-card p {
+    max-width: 550px;
+    margin: 0;
+    color: #a1a1aa;
+    font-size: 13px;
+    line-height: 1.9;
+  }
+
+  .ai-skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+
+  .ai-skill-tags span {
+    padding: 8px 11px;
+    border: 1px solid rgba(167,139,250,.18);
+    border-radius: 6px;
+    background: rgba(139,92,246,.07);
+    color: #d4c8f5;
+    font-size: 10px;
+    white-space: nowrap;
+  }
+
+  .ai-skill-card .skill-number {
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+
+  /* Light theme */
+  :global(:root[data-theme="light"]) .ai-skill-card {
+    border-color: rgba(121,80,200,.2);
+    background:
+      radial-gradient(ellipse at 88% 15%, rgba(139,92,246,.11), transparent 42%),
+      linear-gradient(120deg, #f1edfc, #f4f7fc);
+  }
+
+  :global(:root[data-theme="light"]) .ai-skill-card h3 {
+    color: #222230;
+  }
+
+  :global(:root[data-theme="light"]) .ai-skill-card p {
+    color: #626272;
+  }
+
+  :global(:root[data-theme="light"]) .ai-skill-tags span {
+    border-color: rgba(121,80,200,.17);
+    background: rgba(139,92,246,.06);
+    color: #59418a;
+  }
+
   @media (max-width: 760px) {
+    .ai-skill-card {
+      padding: 24px 22px;
+    }
+
+    .ai-skill-content {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .ai-skill-tags {
+      justify-content: flex-start;
+    }
+
     .skills-section {
       padding: 94px 20px 76px;
     }
